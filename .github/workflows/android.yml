@@ -1,0 +1,55 @@
+name: Apps Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compilar as três apps (Caixa, Admin, Stock)
+        run: gradle assembleRelease --no-daemon -PversionCode=${{ github.run_number }}
+
+      - name: Juntar os instaladores
+        run: |
+          mkdir apks
+          cp app/build/outputs/apk/caixa/release/*.apk apks/Natula-ec-Caixa.apk
+          cp app/build/outputs/apk/admin/release/*.apk apks/Natula-ec-Admin.apk
+          cp app/build/outputs/apk/stock/release/*.apk apks/Natula-ec-Stock.apk
+          ls -la apks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apps-android
+          path: apks/*.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Apps Natula-ec 1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            Instaladores Android das apps Natula-ec.
+            - Natula-ec-Caixa.apk: caixa e ponto dos colaboradores
+            - Natula-ec-Admin.apk: administração completa
+            - Natula-ec-Stock.apk: stock e armazém
+          files: apks/*.apk

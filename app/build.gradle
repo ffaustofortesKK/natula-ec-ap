@@ -1,0 +1,63 @@
+plugins { id 'com.android.application' }
+
+def SITE = 'https://ffaustoforteskk.github.io/Natula-ec/'
+
+android {
+    namespace 'ao.natulaec.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ao.natulaec'
+        minSdk 24
+        targetSdk 34
+        versionCode((project.findProperty('versionCode') ?: '1') as int)
+        versionName "1.0.${project.findProperty('versionCode') ?: '1'}"
+    }
+
+    buildFeatures { buildConfig true }
+
+    flavorDimensions 'app'
+    productFlavors {
+        caixa {
+            dimension 'app'
+            applicationIdSuffix '.caixa'
+            resValue 'string', 'app_name', 'Natula-ec Caixa'
+            resValue 'color', 'barra', '#3B1631'
+            buildConfigField 'String', 'APP_URL', "\"${SITE}caixa/\""
+        }
+        admin {
+            dimension 'app'
+            applicationIdSuffix '.admin'
+            resValue 'string', 'app_name', 'Natula-ec Admin'
+            resValue 'color', 'barra', '#5C3317'
+            buildConfigField 'String', 'APP_URL', "\"${SITE}admin/\""
+        }
+        stock {
+            dimension 'app'
+            applicationIdSuffix '.stock'
+            resValue 'string', 'app_name', 'Natula-ec Stock'
+            resValue 'color', 'barra', '#2D6A2F'
+            buildConfigField 'String', 'APP_URL', "\"${SITE}stock/\""
+        }
+    }
+
+    signingConfigs {
+        natula {
+            storeFile file('natula-ec.keystore')
+            storePassword 'natulaec'
+            keyAlias 'natula'
+            keyPassword 'natulaec'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.natula
+        }
+        debug { signingConfig signingConfigs.natula }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
