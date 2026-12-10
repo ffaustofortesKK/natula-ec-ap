@@ -19,6 +19,8 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.util.Base64;
+import android.webkit.ValueCallback;
 import android.widget.Toast;
 
 import java.io.File;
@@ -29,6 +31,8 @@ import java.nio.charset.StandardCharsets;
 /** App Natula-ec: abre a parte do sistema (Caixa, Admin ou Stock) num ecrã próprio. */
 public class MainActivity extends Activity {
     private WebView web;
+    private ValueCallback<Uri[]> escolha;
+    private static final int PEDIDO_FICHEIRO = 7;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -43,7 +47,21 @@ public class MainActivity extends Activity {
         s.setCacheMode(temInternet() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
         s.setUserAgentString(s.getUserAgentString() + " NatulaEcApp/1");
 
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (escolha != null) escolha.onReceiveValue(null);
+                escolha = cb;
+                Intent i = params.createIntent();
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        "application/vnd.ms-excel", "text/csv", "text/comma-separated-values", "text/plain"});
+                try { startActivityForResult(Intent.createChooser(i, "Escolher planilha"), PEDIDO_FICHEIRO); }
+                catch (Exception e) { escolha = null; aviso("Não foi possível abrir os ficheiros."); return false; }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -78,6 +96,15 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onActivityResult(int pedido, int resultado, Intent dados) {
+        super.onActivityResult(pedido, resultado, dados);
+        if (pedido == PEDIDO_FICHEIRO && escolha != null) {
+            escolha.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultado, dados));
+            escolha = null;
+        }
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         web.saveState(out);
@@ -97,8 +124,16 @@ public class MainActivity extends Activity {
     private class Ponte {
         @JavascriptInterface
         public void saveFile(String nome, String tipo, String conteudo) {
+            gravar(nome, tipo, conteudo.getBytes(StandardCharsets.UTF_8));
+        }
+
+        @JavascriptInterface
+        public void saveBase64(String nome, String tipo, String b64) {
+            gravar(nome, tipo, Base64.decode(b64, Base64.DEFAULT));
+        }
+
+        private void gravar(String nome, String tipo, byte[] dados) {
             try {
-                byte[] dados = conteudo.getBytes(StandardCharsets.UTF_8);
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.Downloads.DISPLAY_NAME, nome);
