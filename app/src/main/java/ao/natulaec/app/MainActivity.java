@@ -52,10 +52,18 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
                 if (escolha != null) escolha.onReceiveValue(null);
                 escolha = cb;
-                boolean imagem = false;
-                for (String t : params.getAcceptTypes()) if (t != null && t.startsWith("image")) imagem = true;
+                boolean imagem = false, pdf = false;
+                for (String t : params.getAcceptTypes()) {
+                    if (t == null) continue;
+                    if (t.startsWith("image")) imagem = true;
+                    if (t.contains("pdf")) pdf = true;
+                }
                 Intent i = params.createIntent();
-                if (imagem) {
+                if (params.getMode() == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                if (imagem && pdf) {
+                    i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "application/pdf"});
+                } else if (imagem) {
                     i.setType("image/*");
                 } else {
                     i.setType("*/*");
@@ -63,7 +71,7 @@ public class MainActivity extends Activity {
                             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                             "application/vnd.ms-excel", "text/csv", "text/comma-separated-values", "text/plain"});
                 }
-                try { startActivityForResult(Intent.createChooser(i, imagem ? "Escolher foto" : "Escolher planilha"), PEDIDO_FICHEIRO); }
+                try { startActivityForResult(Intent.createChooser(i, imagem ? (pdf ? "Escolher foto ou PDF" : "Escolher foto") : "Escolher planilha"), PEDIDO_FICHEIRO); }
                 catch (Exception e) { escolha = null; aviso("Não foi possível abrir os ficheiros."); return false; }
                 return true;
             }
@@ -105,7 +113,15 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int pedido, int resultado, Intent dados) {
         super.onActivityResult(pedido, resultado, dados);
         if (pedido == PEDIDO_FICHEIRO && escolha != null) {
-            escolha.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultado, dados));
+            android.net.Uri[] res = null;
+            if (resultado == RESULT_OK && dados != null && dados.getClipData() != null) {
+                android.content.ClipData cd = dados.getClipData();
+                res = new android.net.Uri[cd.getItemCount()];
+                for (int k = 0; k < cd.getItemCount(); k++) res[k] = cd.getItemAt(k).getUri();
+            } else {
+                res = WebChromeClient.FileChooserParams.parseResult(resultado, dados);
+            }
+            escolha.onReceiveValue(res);
             escolha = null;
         }
     }
