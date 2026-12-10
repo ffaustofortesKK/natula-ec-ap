@@ -1,0 +1,25 @@
+{
+  "appId": "ao.natulaec.caixa",
+  "productName": "Natula-ec Caixa",
+  "extraMetadata": {
+    "name": "natula-ec-caixa",
+    "natulaUrl": "https://ffaustoforteskk.github.io/Natula-ec/caixa/"
+  },
+  "directories": { "output": "dist/caixa" },
+  "files": ["main.js", "package.json"],
+  "win": {
+    "target": "nsis",
+    "icon": "icons/caixa.png",
+    "artifactName": "Natula-ec-Caixa-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Natula-ec Caixa",
+    "uninstallDisplayName": "Natula-ec Caixa",
+    "language": "2070"
+  }
+}

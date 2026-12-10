@@ -1,0 +1,25 @@
+{
+  "appId": "ao.natulaec.stock",
+  "productName": "Natula-ec Stock",
+  "extraMetadata": {
+    "name": "natula-ec-stock",
+    "natulaUrl": "https://ffaustoforteskk.github.io/Natula-ec/stock/"
+  },
+  "directories": { "output": "dist/stock" },
+  "files": ["main.js", "package.json"],
+  "win": {
+    "target": "nsis",
+    "icon": "icons/stock.png",
+    "artifactName": "Natula-ec-Stock-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Natula-ec Stock",
+    "uninstallDisplayName": "Natula-ec Stock",
+    "language": "2070"
+  }
+}

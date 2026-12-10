@@ -1,0 +1,17 @@
+{
+  "name": "natula-ec-desktop",
+  "version": "1.0.0",
+  "description": "Apps Natula-ec para Windows (Caixa, Admin e Stock)",
+  "author": "Natula-ec",
+  "private": true,
+  "main": "main.js",
+  "natulaUrl": "https://ffaustoforteskk.github.io/Natula-ec/admin/",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never -c builder-caixa.json && electron-builder --win nsis --publish never -c builder-admin.json && electron-builder --win nsis --publish never -c builder-stock.json"
+  },
+  "devDependencies": {
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3"
+  }
+}

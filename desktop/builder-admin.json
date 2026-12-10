@@ -1,0 +1,25 @@
+{
+  "appId": "ao.natulaec.admin",
+  "productName": "Natula-ec Admin",
+  "extraMetadata": {
+    "name": "natula-ec-admin",
+    "natulaUrl": "https://ffaustoforteskk.github.io/Natula-ec/admin/"
+  },
+  "directories": { "output": "dist/admin" },
+  "files": ["main.js", "package.json"],
+  "win": {
+    "target": "nsis",
+    "icon": "icons/admin.png",
+    "artifactName": "Natula-ec-Admin-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Natula-ec Admin",
+    "uninstallDisplayName": "Natula-ec Admin",
+    "language": "2070"
+  }
+}

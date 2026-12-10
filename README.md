@@ -1,4 +1,4 @@
-# Apps Natula-ec (Android e iPhone)
+# Apps Natula-ec (Android, iPhone e Windows)
 
 Três apps para a loja **Natula-ec**, todas ligadas à mesma base de dados (Firebase):
 
@@ -20,6 +20,19 @@ Ao abrir o ficheiro, o Android pede para permitir a instalação desta origem: a
 As versões novas instalam-se por cima das antigas.
 
 Os instaladores são gerados automaticamente pelo GitHub (separador **Actions**) sempre que este repositório muda.
+
+## Windows (PC): instalar
+
+Descarregue o instalador no computador:
+
+- [Natula-ec-Caixa-Setup.exe](../../releases/latest/download/Natula-ec-Caixa-Setup.exe)
+- [Natula-ec-Admin-Setup.exe](../../releases/latest/download/Natula-ec-Admin-Setup.exe)
+- [Natula-ec-Stock-Setup.exe](../../releases/latest/download/Natula-ec-Stock-Setup.exe)
+
+Abra o ficheiro e siga os passos. Se o Windows mostrar "O Windows protegeu o PC", carregue em **Mais informações** › **Executar mesmo assim** (o instalador não tem assinatura digital paga).
+A app fica no Menu Iniciar e no ambiente de trabalho. F5 recarrega, F11 põe em ecrã inteiro, Ctrl+P imprime.
+
+Projeto: pasta `desktop/` (Electron).
 
 ## iPhone: instalar
 
