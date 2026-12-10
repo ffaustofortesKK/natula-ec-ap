@@ -37,6 +37,7 @@ jobs:
           cp app/build/outputs/apk/caixa/release/*.apk apks/Natula-ec-Caixa.apk
           cp app/build/outputs/apk/admin/release/*.apk apks/Natula-ec-Admin.apk
           cp app/build/outputs/apk/stock/release/*.apk apks/Natula-ec-Stock.apk
+          cp app/build/outputs/apk/loja/release/*.apk apks/Natula-ec-Loja.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -108,4 +109,5 @@ jobs:
             - Natula-ec-Caixa.apk
             - Natula-ec-Admin.apk
             - Natula-ec-Stock.apk
+            - Natula-ec-Loja.apk (para os clientes)
           files: saida/*

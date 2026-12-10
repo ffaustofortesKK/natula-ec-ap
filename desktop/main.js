@@ -23,6 +23,7 @@ function criarJanela() {
     webPreferences: { contextIsolation: true, sandbox: true }
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
+  win.webContents.setUserAgent(win.webContents.getUserAgent() + ' NatulaEcDesktop/' + app.getVersion());
   win.loadURL(URL_APP);
 
   const externo = (url) => { try { return new URL(url).host !== HOST; } catch (e) { return false; } };

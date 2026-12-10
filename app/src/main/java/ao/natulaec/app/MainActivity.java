@@ -45,19 +45,25 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setCacheMode(temInternet() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
-        s.setUserAgentString(s.getUserAgentString() + " NatulaEcApp/1");
+        s.setUserAgentString(s.getUserAgentString() + " NatulaEcApp/" + BuildConfig.VERSION_NAME + " (" + BuildConfig.FLAVOR + ")");
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
                 if (escolha != null) escolha.onReceiveValue(null);
                 escolha = cb;
+                boolean imagem = false;
+                for (String t : params.getAcceptTypes()) if (t != null && t.startsWith("image")) imagem = true;
                 Intent i = params.createIntent();
-                i.setType("*/*");
-                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
-                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                        "application/vnd.ms-excel", "text/csv", "text/comma-separated-values", "text/plain"});
-                try { startActivityForResult(Intent.createChooser(i, "Escolher planilha"), PEDIDO_FICHEIRO); }
+                if (imagem) {
+                    i.setType("image/*");
+                } else {
+                    i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            "application/vnd.ms-excel", "text/csv", "text/comma-separated-values", "text/plain"});
+                }
+                try { startActivityForResult(Intent.createChooser(i, imagem ? "Escolher foto" : "Escolher planilha"), PEDIDO_FICHEIRO); }
                 catch (Exception e) { escolha = null; aviso("Não foi possível abrir os ficheiros."); return false; }
                 return true;
             }

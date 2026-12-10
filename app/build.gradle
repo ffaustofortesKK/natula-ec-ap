@@ -32,6 +32,13 @@ android {
             resValue 'color', 'barra', '#5C3317'
             buildConfigField 'String', 'APP_URL', "\"${SITE}admin/\""
         }
+        loja {
+            dimension 'app'
+            applicationIdSuffix '.loja'
+            resValue 'string', 'app_name', 'Natula-ec Loja'
+            resValue 'color', 'barra', '#7B2D5C'
+            buildConfigField 'String', 'APP_URL', "\"${SITE}loja/\""
+        }
         stock {
             dimension 'app'
             applicationIdSuffix '.stock'

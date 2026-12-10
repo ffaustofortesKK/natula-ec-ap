@@ -7,6 +7,7 @@ Três apps para a loja **Natula-ec**, todas ligadas à mesma base de dados (Fire
 | **Natula-ec Caixa** | colaboradores | abrir e fechar caixa, vender, anular com justificação, ponto de entrada e saída |
 | **Natula-ec Admin** | administrador | tudo: caixas, balanço, vendas, anulações, stock, armazém, recursos humanos, mensagens |
 | **Natula-ec Stock** | administrador | só stock/produtos e armazém (entradas e saídas) |
+| **Natula-ec Loja** | clientes | ver os produtos por categoria e fazer o pedido pelo carrinho (WhatsApp) |
 
 ## Android: instalar
 
@@ -15,9 +16,10 @@ Descarregue no telemóvel a partir da página de [Releases](../../releases/lates
 - [Natula-ec-Caixa.apk](../../releases/latest/download/Natula-ec-Caixa.apk)
 - [Natula-ec-Admin.apk](../../releases/latest/download/Natula-ec-Admin.apk)
 - [Natula-ec-Stock.apk](../../releases/latest/download/Natula-ec-Stock.apk)
+- [Natula-ec-Loja.apk](../../releases/latest/download/Natula-ec-Loja.apk) (clientes)
 
 Ao abrir o ficheiro, o Android pede para permitir a instalação desta origem: aceite (Definições › Instalar apps desconhecidas › Chrome).
-As versões novas instalam-se por cima das antigas.
+As versões novas instalam-se **por cima** das antigas, sem apagar nada. Dentro das apps, o botão **↻ Atualizar** avisa quando há versão nova.
 
 Os instaladores são gerados automaticamente pelo GitHub (separador **Actions**) sempre que este repositório muda.
 
@@ -41,6 +43,7 @@ No iPhone abra o link no **Safari**, carregue em **Partilhar** › **Adicionar a
 - Caixa: https://ffaustoforteskk.github.io/Natula-ec/caixa/
 - Admin: https://ffaustoforteskk.github.io/Natula-ec/admin/
 - Stock: https://ffaustoforteskk.github.io/Natula-ec/stock/
+- Loja (clientes): https://ffaustoforteskk.github.io/Natula-ec/loja/
 
 A app fica com ícone próprio e abre em ecrã inteiro, sem barra do navegador.
 (Publicar na App Store exige uma conta Apple Developer paga e um Mac.)
