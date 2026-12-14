@@ -82,7 +82,7 @@ public class MainActivity extends Activity {
                 Uri u = r.getUrl();
                 String host = u.getHost() == null ? "" : u.getHost();
                 if (host.endsWith("github.io") || host.endsWith("firebaseapp.com")) return false;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                abrirFora(u.toString());
                 return true;
             }
 
@@ -143,7 +143,38 @@ public class MainActivity extends Activity {
     }
 
     /** Funções que a página pode chamar: guardar ficheiros e imprimir. */
+    /** Abre fora da app: WhatsApp, telefone, email, intent:// e páginas externas. */
+    private void abrirFora(String url) {
+        try {
+            Intent i;
+            if (url.startsWith("intent:")) {
+                i = Intent.parseUri(url, Intent.URI_INTENT_SCHEME);
+                try { startActivity(i); return; } catch (Exception e) {
+                    String fb = i.getStringExtra("browser_fallback_url");
+                    if (fb != null) { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(fb))); return; }
+                    throw e;
+                }
+            }
+            Uri u = Uri.parse(url);
+            String h = u.getHost() == null ? "" : u.getHost();
+            if (h.equals("wa.me") || h.endsWith("whatsapp.com")) {
+                String tel = h.equals("wa.me") ? u.getPath().replace("/", "") : u.getQueryParameter("phone");
+                String txt = u.getQueryParameter("text");
+                Uri w = Uri.parse("whatsapp://send?phone=" + (tel == null ? "" : tel) + (txt == null ? "" : "&text=" + Uri.encode(txt)));
+                try { startActivity(new Intent(Intent.ACTION_VIEW, w)); return; } catch (Exception ignored) { }
+            }
+            startActivity(new Intent(Intent.ACTION_VIEW, u));
+        } catch (Exception e) {
+            aviso("Não foi possível abrir: instale o WhatsApp ou tente de novo.");
+        }
+    }
+
     private class Ponte {
+        @JavascriptInterface
+        public void abrir(final String url) {
+            runOnUiThread(() -> abrirFora(url));
+        }
+
         @JavascriptInterface
         public void saveFile(String nome, String tipo, String conteudo) {
             gravar(nome, tipo, conteudo.getBytes(StandardCharsets.UTF_8));
